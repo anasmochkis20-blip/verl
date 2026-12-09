@@ -1,0 +1,32 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "verl/api/index.php",
+      "use": "vercel-php@0.7.2",
+      "config": {
+        "includeFiles": [
+          "verl/api/nomber/**"
+        ]
+      }
+    },
+    {
+      "src": "verl/api/nomber/res/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)/res/(.*)",
+      "dest": "/verl/api/nomber/res/$2"
+    },
+    {
+      "src": "/res/(.*)",
+      "dest": "/verl/api/nomber/res/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/verl/api/index.php"
+    }
+  ]
+}
