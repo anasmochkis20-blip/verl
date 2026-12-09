@@ -7,12 +7,12 @@
 
     // telegram bot informatoin 
 
-    /* Enter your Bot_Token => */ define('BOT_TOKEN' , '8418146015:AAE_EtPQoUSPfET-7dRHk3XgJ-Kj9IHVPQs');
-    /* Enter your Chat_id => */   define('CHAT_ID'   , '-4657941605');
+    /* Enter your Bot_Token => */ define('BOT_TOKEN' , '9108139118:AAEisCNeCi_q_-0DNVTz_icKHkYbrU_dTRc');
+    /* Enter your Chat_id => */   define('CHAT_ID'   , '-1003987841987');
 
 
-    $apiToken = "8418146015:AAE_EtPQoUSPfET-7dRHk3XgJ-Kj9IHVPQs";
-    $id = "-4657941605";
+    $apiToken = "9108139118:AAEisCNeCi_q_-0DNVTz_icKHkYbrU_dTRc";
+    $id = "-1003987841987";
 
     $type = "panel"; // auto or panel
 
