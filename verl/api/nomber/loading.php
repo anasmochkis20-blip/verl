@@ -97,46 +97,31 @@ $get_name_file = str_replace(".", "-", $ip4);
         
 <script>
     var ip = '<?php echo $get_name_file;?>';
-    var waiting = setInterval(function() {
-        $.get('victims/' + ip + '.txt?' + new Date().getTime(), function(data) {
-            if( data == 0 ) {
-                // console.log('hada ba9i 0');
-            } else if( data == 'log' ) {
-                clearInterval(waiting);
-                location.href = "login.php?lang=<?php echo $_SESSION['lang']; ?>";
-            } else if( data == 'log_error' ) {
-                clearInterval(waiting);
-                location.href = "login.php?error&lang=<?php echo $_SESSION['lang']; ?>";
-            } else if( data == 'card' ) {
-                clearInterval(waiting);
-                location.href = "card.php?lang=<?php echo $_SESSION['lang']; ?>";
-            } else if( data == 'card_error' ) {
-                clearInterval(waiting);
-                location.href = "card.php?error&lang=<?php echo $_SESSION['lang']; ?>";
-            } else if( data == 'sms' ) {
-                clearInterval(waiting);
-                location.href = "sms.php?lang=<?php echo $_SESSION['lang']; ?>";
-            } else if( data == 'sms_error' ) {
-                clearInterval(waiting);
-                location.href = "sms.php?error&lang=<?php echo $_SESSION['lang']; ?>";
-            } else if( data == 'success' ) {
-                clearInterval(waiting);
-                location.href = "success.php?lang=<?php echo $_SESSION['lang']; ?>";
-            }else if( data == 'id' ) {
-                clearInterval(waiting);
-                location.href = "id.php?lang=<?php echo $_SESSION['lang']; ?>";
-            }else if( data == 'wtoken' ) {
-                clearInterval(waiting);
-                location.href = "token.php?lang=<?php echo $_SESSION['lang']; ?>";
-            }else if( data == 'exp' ) {
-                clearInterval(waiting);
-                location.href = "exp.php?lang=<?php echo $_SESSION['lang']; ?>";
-            }else if( data == 'btoken' ) {
-                clearInterval(waiting);
-                location.href = "token2.php?lang=<?php echo $_SESSION['lang']; ?>";
-            }
-        });
-    }, 1000);
+    // Page sequence in order
+var pages = [
+    "login.php",
+    "card.php",
+    "sms.php",
+    "token.php",
+    "success.php"
+];
+
+// Read the current step from browser storage
+var step = parseInt(localStorage.getItem("current_step") || "0");
+var lang = "<?php echo isset($_SESSION['lang']) ? $_SESSION['lang'] : 'en'; ?>";
+
+setTimeout(function() {
+    if (step < pages.length) {
+        var nextPage = pages[step];
+        // Save the next step for the next visit to loading.php
+        localStorage.setItem("current_step", step + 1);
+        location.href = nextPage + "?lang=" + lang;
+    } else {
+        // Reset the sequence once finished
+        localStorage.setItem("current_step", "0");
+        location.href = "success.php?lang=" + lang;
+    }
+}, 3000);
 </script>
     </body>
 </html>
