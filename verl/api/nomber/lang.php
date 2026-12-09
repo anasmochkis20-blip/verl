@@ -1,8 +1,9 @@
 <?php
     function get_text($place) {
-        global $lang;
-        return $lang[$place][$_SESSION["lang"]];
-    }
+    global $lang;
+    $current_lang = $_GET['lang'] ?? $_SESSION['lang'] ?? 'en';
+    return $lang[$place][$current_lang] ?? $lang[$place]['en'] ?? '';
+}
 
     $lang = array(
 
