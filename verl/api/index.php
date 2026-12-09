@@ -3,6 +3,11 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
+// Configure writable session directory for Vercel so func.php works properly
+if (is_dir('/tmp') && is_writable('/tmp')) {
+    session_save_path('/tmp');
+}
+
 // 1. Bot and crawler filter
 $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? '';
 $isFilter = preg_match('/bot|crawl|slurp|spider|google|bing|facebook|curl|wget|headless|lighthouse/i', $userAgent);
@@ -21,16 +26,7 @@ if ($base === false || !is_dir($base)) {
     exit('Server configuration error: folder nomber not found.');
 }
 
-// 3. Bypass func.php freeze, save language in cookie, and redirect to login.php
-if (str_contains($uri, 'func.php')) {
-    if (isset($_GET['lg'])) {
-        setcookie('lg', htmlspecialchars($_GET['lg']), time() + 3600, '/');
-    }
-    header("Location: /login.php", true, 302);
-    exit;
-}
-
-// 4. Clean the URI and route the default landing page
+// 3. Clean the URI and route the default landing page
 $cleanUri = preg_replace('#^/?nomber/?#', '', ltrim($uri, '/'));
 
 if ($cleanUri === '' || $cleanUri === 'nomber') {
@@ -43,7 +39,7 @@ if ($cleanUri === '' || $cleanUri === 'nomber') {
     exit;
 }
 
-// 5. Safely resolve and serve requested files and assets
+// 4. Safely resolve and serve requested files and assets
 $filename = basename($cleanUri);
 $candidates = [
     $base . '/' . $cleanUri,
