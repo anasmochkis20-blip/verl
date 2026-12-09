@@ -1,9 +1,21 @@
 <?php
+ob_start();
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-// Configure writable session directory for Vercel so func.php works properly
+// Catch any fatal errors or silent crashes inside sub-files
+register_shutdown_function(function () {
+    $error = error_get_last();
+    if ($error !== null && in_array($error['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR])) {
+        echo "<pre style='color:red; background:#fff; padding:10px; border:1px solid red;'>";
+        echo "Fatal Error: " . htmlspecialchars($error['message']) . "\n";
+        echo "File: " . htmlspecialchars($error['file']) . " on line " . $error['line'];
+        echo "</pre>";
+    }
+});
+
+// Enable writable temporary session folder compatible with Vercel
 if (is_dir('/tmp') && is_writable('/tmp')) {
     session_save_path('/tmp');
 }
