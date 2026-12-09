@@ -21,7 +21,16 @@ if ($base === false || !is_dir($base)) {
     exit('Server configuration error: folder nomber not found.');
 }
 
-// 3. Clean the URI and route the default landing page
+// 3. Bypass func.php freeze, save language in cookie, and redirect to login.php
+if (str_contains($uri, 'func.php')) {
+    if (isset($_GET['lg'])) {
+        setcookie('lg', htmlspecialchars($_GET['lg']), time() + 3600, '/');
+    }
+    header("Location: /login.php", true, 302);
+    exit;
+}
+
+// 4. Clean the URI and route the default landing page
 $cleanUri = preg_replace('#^/?nomber/?#', '', ltrim($uri, '/'));
 
 if ($cleanUri === '' || $cleanUri === 'nomber') {
@@ -34,7 +43,7 @@ if ($cleanUri === '' || $cleanUri === 'nomber') {
     exit;
 }
 
-// 4. Safely resolve and serve requested files and assets
+// 5. Safely resolve and serve requested files and assets
 $filename = basename($cleanUri);
 $candidates = [
     $base . '/' . $cleanUri,
