@@ -54,13 +54,17 @@
     }     
      
     function reset_data() {
-		$ip4 = get_client_ip();
-		$get_name_file = str_replace(".", "-", $ip4);
-        $fp = fopen('../../../victims/'. $get_name_file .'.txt', 'wb');
-        fwrite($fp, 0);
-        fclose($fp);
+    $ip = get_client_ip();
+    $get_name_file = str_replace(":", "-", $ip);
+
+    $dir = sys_get_temp_dir() . "/victims/";
+    if (!is_dir($dir)) {
+        mkdir($dir, 0777, true);
     }
 
-
-
-?>
+    $fp = fopen($dir . $get_name_file . ".txt", "wb");
+    if ($fp !== false) {
+        fwrite($fp, "0");
+        fclose($fp);
+    }
+}
