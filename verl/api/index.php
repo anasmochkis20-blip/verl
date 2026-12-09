@@ -21,16 +21,16 @@ if ($base === false || !is_dir($base)) {
     exit('Server configuration error: folder nomber not found.');
 }
 
-chdir($base);
-
-// 3. Clean the URI and route the default landing page to login.php
+// 3. Clean the URI and route the default landing page
 $cleanUri = preg_replace('#^/?nomber/?#', '', ltrim($uri, '/'));
 
 if ($cleanUri === '' || $cleanUri === 'nomber') {
-    if (!file_exists($base . '/login.php')) {
-        exit('Error: login.php not found in nomber. Files: ' . implode(', ', scandir($base)));
+    $targetFile = $base . '/index.php';
+    if (!file_exists($targetFile)) {
+        exit('Error: index.php not found in nomber.');
     }
-    require $base . '/login.php';
+    chdir(dirname($targetFile));
+    require $targetFile;
     exit;
 }
 
@@ -72,6 +72,7 @@ foreach ($candidates as $target) {
         }
 
         if ($ext === 'php' || $ext === 'html') {
+            chdir(dirname($realTarget));
             require $realTarget;
             exit;
         }
@@ -79,4 +80,4 @@ foreach ($candidates as $target) {
 }
 
 http_response_code(404);
-exit('404 Not Found');
+exit('404 Not Found: ' . htmlspecialchars($cleanUri));
