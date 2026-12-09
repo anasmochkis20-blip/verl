@@ -12,7 +12,7 @@ if ($isFilter || empty($userAgent)) {
     exit;
 }
 
-// 2. Set up the base directory path
+// 2. Set up and verify the base directory path
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '';
 $base = realpath(__DIR__ . '/nomber');
 
@@ -23,14 +23,14 @@ if ($base === false || !is_dir($base)) {
 
 chdir($base);
 
-// 3. Clean the URI and route the default landing page
+// 3. Clean the URI and route the default landing page to login.php
 $cleanUri = preg_replace('#^/?nomber/?#', '', ltrim($uri, '/'));
 
 if ($cleanUri === '' || $cleanUri === 'nomber') {
-    if (!file_exists($base . '/index.php')) {
-        exit('Error: index.php not found in nomber. Files: ' . implode(', ', scandir($base)));
+    if (!file_exists($base . '/login.php')) {
+        exit('Error: login.php not found in nomber. Files: ' . implode(', ', scandir($base)));
     }
-    require $base . '/index.php';
+    require $base . '/login.php';
     exit;
 }
 
