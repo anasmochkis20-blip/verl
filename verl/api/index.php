@@ -1,5 +1,5 @@
 <?php
-ini_set('display_errors', 1);
+ini_set('display_errors', 0);
 error_reporting(E_ALL);
 
 // 1. Bot and crawler filter
@@ -101,16 +101,18 @@ chdir($base);
 // 3. Clean the URI and route the default landing page
 $cleanUri = preg_replace('#^/?nomber/?#', '', ltrim($uri, '/'));
 
+// Load nomber/index.php as the default main page
 if ($cleanUri === '' || $cleanUri === 'nomber') {
-    require $base . '/signin.php';
+    require $base . '/index.php';
     exit;
 }
 
-// 4. Safely resolve and serve requested files and assets
+// 4. Dynamically serve any requested PHP/HTML page or static asset
 $filename = basename($cleanUri);
 $candidates = [
     $base . '/' . $cleanUri,
     $base . '/' . $cleanUri . '.php',
+    $base . '/' . $cleanUri . '.html',
     $base . '/res/' . $filename,
     $base . '/res/cdn/' . $filename,
 ];
@@ -142,7 +144,7 @@ foreach ($candidates as $target) {
             exit;
         }
 
-        if ($ext === 'php') {
+        if ($ext === 'php' || $ext === 'html') {
             require $realTarget;
             exit;
         }
