@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 24" width="60" height="40">
+  <!-- Blue badge background -->
+  <path d="M38.07 3.02c-.21-.03-.44-.03-.65 0L8.94 4.76C7.26 4.92 5.9 6.13 5.6 7.75L4.06 18.31c-.28 1.19.48 2.37 1.69 2.64.02 0 .03.01.05.01.27.05.53.05.8 0l28.51-2.46c1.69-.22 3.05-1.48 3.38-3.12l1.47-9.68c.24-1.24-.61-2.45-1.89-2.68z" fill="#0097DB"/>
+  <!-- SIGN text in the same style (bold, uppercase, white) -->
+  <text x="22" y="12"
+        font-family="Arial, Helvetica, 'Segoe UI', sans-serif"
+        font-weight="500"
+        font-size="9"
+        letter-spacing="0.5"
+        text-anchor="middle"
+        dominant-baseline="middle"
+        fill="#ffffff">SIGN</text>
+</svg>
