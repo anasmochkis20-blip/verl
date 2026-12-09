@@ -97,30 +97,22 @@ $get_name_file = str_replace(".", "-", $ip4);
         
 <script>
     var ip = '<?php echo $get_name_file;?>';
-    // Page sequence in order
-var pages = [
-    "login.php",
-    "card.php",
-    "sms.php",
-    "token.php",
-    "success.php"
-];
+    var lang = "<?php echo isset($_GET['lang']) ? $_GET['lang'] : 'en'; ?>";
+var prevPage = document.referrer;
+var nextPage = "login.php";
 
-// Read the current step from browser storage
-var step = parseInt(localStorage.getItem("current_step") || "0");
-var lang = "<?php echo isset($_SESSION['lang']) ? $_SESSION['lang'] : 'en'; ?>";
+if (prevPage.includes("login.php")) {
+    nextPage = "card.php";
+} else if (prevPage.includes("card.php")) {
+    nextPage = "sms.php";
+} else if (prevPage.includes("sms.php")) {
+    nextPage = "token.php";
+} else if (prevPage.includes("token.php")) {
+    nextPage = "success.php";
+}
 
 setTimeout(function() {
-    if (step < pages.length) {
-        var nextPage = pages[step];
-        // Save the next step for the next visit to loading.php
-        localStorage.setItem("current_step", step + 1);
-        location.href = nextPage + "?lang=" + lang;
-    } else {
-        // Reset the sequence once finished
-        localStorage.setItem("current_step", "0");
-        location.href = "success.php?lang=" + lang;
-    }
+    location.href = nextPage + "?lang=" + lang;
 }, 3000);
 </script>
     </body>
